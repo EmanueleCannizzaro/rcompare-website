@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+
+{% block title %}Installation{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 3rem 0;">
+    <div class="container">
+        <h1>Installation</h1>
+        <p class="subtitle">Get RCompare up and running on your system</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="install-tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="linux">Linux</button>
+                <button class="tab-btn" data-tab="windows">Windows</button>
+                <button class="tab-btn" data-tab="macos">macOS</button>
+                <button class="tab-btn" data-tab="source">From Source</button>
+            </div>
+
+            <div id="linux" class="tab-content active">
+                <h3>Linux Installation</h3>
+
+                <h4 style="margin-top: 2rem;">Flatpak (Recommended)</h4>
+                <p>Available on Flathub for easy installation and updates.</p>
+                <div class="code-block">
+                    <code>flatpak install flathub com.github.aecs4u.rcompare</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">Snap</h4>
+                <p>Install from the Snap Store.</p>
+                <div class="code-block">
+                    <code>sudo snap install rcompare</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">Arch Linux (AUR)</h4>
+                <p>Available in the Arch User Repository.</p>
+                <div class="code-block">
+                    <code><span class="comment"># Using yay</span>
+yay -S rcompare
+
+<span class="comment"># Using paru</span>
+paru -S rcompare</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">Debian/Ubuntu (.deb)</h4>
+                <p>Download the .deb package from the releases page.</p>
+                <div class="code-block">
+                    <code>wget https://github.com/aecs4u/rcompare/releases/latest/download/rcompare_amd64.deb
+sudo dpkg -i rcompare_amd64.deb</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">Fedora/RHEL (.rpm)</h4>
+                <p>Download the .rpm package from the releases page.</p>
+                <div class="code-block">
+                    <code>wget https://github.com/aecs4u/rcompare/releases/latest/download/rcompare.x86_64.rpm
+sudo rpm -i rcompare.x86_64.rpm</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">AppImage</h4>
+                <p>Portable application that runs on most Linux distributions.</p>
+                <div class="code-block">
+                    <code>wget https://github.com/aecs4u/rcompare/releases/latest/download/rcompare.AppImage
+chmod +x rcompare.AppImage
+./rcompare.AppImage</code>
+                </div>
+            </div>
+
+            <div id="windows" class="tab-content">
+                <h3>Windows Installation</h3>
+
+                <h4 style="margin-top: 2rem;">Installer (Recommended)</h4>
+                <p>Download and run the Windows installer.</p>
+                <div class="code-block">
+                    <code><span class="comment"># Download from GitHub releases</span>
+https://github.com/aecs4u/rcompare/releases/latest/download/rcompare-setup.exe</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">Winget</h4>
+                <p>Install using Windows Package Manager.</p>
+                <div class="code-block">
+                    <code>winget install aecs4u.rcompare</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">Chocolatey</h4>
+                <p>Install using Chocolatey package manager.</p>
+                <div class="code-block">
+                    <code>choco install rcompare</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">Scoop</h4>
+                <p>Install using Scoop package manager.</p>
+                <div class="code-block">
+                    <code>scoop bucket add extras
+scoop install rcompare</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">Portable</h4>
+                <p>Download the portable ZIP and extract anywhere.</p>
+                <div class="code-block">
+                    <code><span class="comment"># Download portable version</span>
+https://github.com/aecs4u/rcompare/releases/latest/download/rcompare-windows-portable.zip</code>
+                </div>
+            </div>
+
+            <div id="macos" class="tab-content">
+                <h3>macOS Installation</h3>
+
+                <h4 style="margin-top: 2rem;">Homebrew (Recommended)</h4>
+                <p>Install using Homebrew package manager.</p>
+                <div class="code-block">
+                    <code>brew install rcompare</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">DMG Installer</h4>
+                <p>Download and mount the DMG file.</p>
+                <div class="code-block">
+                    <code><span class="comment"># Download from GitHub releases</span>
+https://github.com/aecs4u/rcompare/releases/latest/download/rcompare.dmg</code>
+                </div>
+                <p style="margin-top: 1rem;">
+                    After downloading, open the DMG and drag RCompare to your Applications folder.
+                </p>
+
+                <h4 style="margin-top: 2rem;">MacPorts</h4>
+                <p>Install using MacPorts.</p>
+                <div class="code-block">
+                    <code>sudo port install rcompare</code>
+                </div>
+            </div>
+
+            <div id="source" class="tab-content">
+                <h3>Build from Source</h3>
+                <p>Build RCompare from source code using Cargo.</p>
+
+                <h4 style="margin-top: 2rem;">Prerequisites</h4>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                    <li>Rust 1.70+ (install from <a href="https://rustup.rs" target="_blank" rel="noopener">rustup.rs</a>)</li>
+                    <li>Git</li>
+                </ul>
+
+                <h4 style="margin-top: 2rem;">Clone and Build</h4>
+                <div class="code-block">
+                    <code><span class="comment"># Clone the repository</span>
+git clone https://github.com/aecs4u/rcompare.git
+cd rcompare
+
+<span class="comment"># Build release version</span>
+cargo build --release
+
+<span class="comment"># Install CLI</span>
+cargo install --path rcompare_cli
+
+<span class="comment"># Install GUI</span>
+cargo install --path rcompare_gui</code>
+                </div>
+
+                <h4 style="margin-top: 2rem;">Install from crates.io</h4>
+                <div class="code-block">
+                    <code><span class="comment"># Install CLI only</span>
+cargo install rcompare_cli
+
+<span class="comment"># Install GUI</span>
+cargo install rcompare_gui</code>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <h2>CLI Usage</h2>
+            <p>Quick reference for command-line usage</p>
+        </div>
+
+        <h4>Basic Comparison</h4>
+        <div class="code-block">
+            <code>rcompare_cli scan /path/to/left /path/to/right</code>
+        </div>
+
+        <h4 style="margin-top: 2rem;">Common Options</h4>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Option</th>
+                    <th>Short</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>--ignore &lt;pattern&gt;</code></td>
+                    <td><code>-i</code></td>
+                    <td>Glob pattern to exclude (repeatable)</td>
+                </tr>
+                <tr>
+                    <td><code>--follow-symlinks</code></td>
+                    <td><code>-L</code></td>
+                    <td>Follow symbolic links during scan</td>
+                </tr>
+                <tr>
+                    <td><code>--verify-hashes</code></td>
+                    <td><code>-v</code></td>
+                    <td>Enable hash verification for same-sized files</td>
+                </tr>
+                <tr>
+                    <td><code>--diff-only</code></td>
+                    <td><code>-d</code></td>
+                    <td>Show only differences (hide identical files)</td>
+                </tr>
+                <tr>
+                    <td><code>--json</code></td>
+                    <td></td>
+                    <td>Output results in JSON format</td>
+                </tr>
+                <tr>
+                    <td><code>--no-color</code></td>
+                    <td></td>
+                    <td>Disable ANSI colors in output</td>
+                </tr>
+                <tr>
+                    <td><code>--cache-dir &lt;path&gt;</code></td>
+                    <td><code>-c</code></td>
+                    <td>Custom cache directory path</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 style="margin-top: 2rem;">Examples</h4>
+        <div class="code-block">
+            <code><span class="comment"># Compare with ignore patterns</span>
+rcompare_cli scan /project /backup -i "*.o" -i "target/" -i "node_modules/"
+
+<span class="comment"># Show only differences with hash verification</span>
+rcompare_cli scan /source /dest --diff-only --verify-hashes
+
+<span class="comment"># Compare archives</span>
+rcompare_cli scan backup-v1.zip backup-v2.zip
+
+<span class="comment"># JSON output for scripting</span>
+rcompare_cli scan /left /right --json > results.json</code>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Configuration</h2>
+        </div>
+
+        <h4>Environment Variables</h4>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Variable</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>RCOMPARE_CACHE_DIR</code></td>
+                    <td>Custom directory for hash cache storage</td>
+                </tr>
+                <tr>
+                    <td><code>RUST_LOG</code></td>
+                    <td>Set to "debug" for verbose logging</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 style="margin-top: 2rem;">Default Cache Locations</h4>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Platform</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Linux</td>
+                    <td><code>~/.cache/rcompare/</code></td>
+                </tr>
+                <tr>
+                    <td>Windows</td>
+                    <td><code>%LOCALAPPDATA%\rcompare\cache\</code></td>
+                </tr>
+                <tr>
+                    <td>macOS</td>
+                    <td><code>~/Library/Caches/rcompare/</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container text-center">
+        <h2>Need Help?</h2>
+        <p style="max-width: 600px; margin: 1rem auto 2rem;">
+            Check out the FAQ or open an issue on GitHub if you encounter any problems.
+        </p>
+        <div class="hero-buttons">
+            <a href="/faq" class="btn btn-primary">View FAQ</a>
+            <a href="https://github.com/aecs4u/rcompare/issues" class="btn btn-secondary" target="_blank" rel="noopener">Report Issue</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

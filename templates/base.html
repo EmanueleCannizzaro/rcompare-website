@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}RCompare{% endblock %} - Fast & Free File Comparison Tool</title>
+    <meta name="description" content="{% block meta_description %}RCompare is a fast, free, and open-source file and directory comparison tool written in Rust. Compare folders, text files, images, and archives with ease.{% endblock %}">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="4" width="12" height="24" rx="2" fill="currentColor" opacity="0.8"/>
+                        <rect x="18" y="4" width="12" height="24" rx="2" fill="currentColor"/>
+                        <path d="M14 12L18 16L14 20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>RCompare</span>
+                </a>
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="/" class="{% if request.url.path == '/' %}active{% endif %}">Home</a></li>
+                    <li><a href="/about" class="{% if request.url.path == '/about' %}active{% endif %}">About</a></li>
+                    <li><a href="/features" class="{% if request.url.path == '/features' %}active{% endif %}">Features</a></li>
+                    <li><a href="/install" class="{% if request.url.path == '/install' %}active{% endif %}">Installation</a></li>
+                    <li><a href="/security" class="{% if request.url.path == '/security' %}active{% endif %}">Security</a></li>
+                    <li><a href="/download" class="{% if request.url.path == '/download' %}active{% endif %}">Download</a></li>
+                    <li><a href="/faq" class="{% if request.url.path == '/faq' %}active{% endif %}">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="4" width="12" height="24" rx="2" fill="currentColor" opacity="0.8"/>
+                            <rect x="18" y="4" width="12" height="24" rx="2" fill="currentColor"/>
+                            <path d="M14 12L18 16L14 20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>RCompare</span>
+                    </a>
+                    <p>Fast, free, and open-source file comparison tool written in Rust.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/features">Features</a></li>
+                        <li><a href="/install">Installation</a></li>
+                        <li><a href="/download">Download</a></li>
+                        <li><a href="/faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://github.com/aecs4u/rcompare" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://github.com/aecs4u/rcompare/issues" target="_blank" rel="noopener">Report Issues</a></li>
+                        <li><a href="https://github.com/aecs4u/rcompare/releases" target="_blank" rel="noopener">Releases</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="/security">Privacy & Security</a></li>
+                        <li><a href="https://github.com/aecs4u/rcompare/blob/main/LICENSE" target="_blank" rel="noopener">License (MIT/Apache-2.0)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RCompare. Open source under MIT/Apache-2.0 license.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

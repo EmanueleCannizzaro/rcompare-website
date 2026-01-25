@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Security & Privacy{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 3rem 0;">
+    <div class="container">
+        <h1>Security & Privacy</h1>
+        <p class="subtitle">Your data stays on your machine - always</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="security-grid">
+            <div class="security-card">
+                <div class="security-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                    </svg>
+                </div>
+                <h3>No Telemetry</h3>
+                <p>RCompare never collects usage data, analytics, or crash reports. We don't track how you use the software.</p>
+            </div>
+            <div class="security-card">
+                <div class="security-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <h3>100% Offline</h3>
+                <p>All file processing happens locally on your machine. Your files are never uploaded to any server.</p>
+            </div>
+            <div class="security-card">
+                <div class="security-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <h3>Memory Safe</h3>
+                <p>Built with Rust, RCompare eliminates entire classes of security vulnerabilities like buffer overflows.</p>
+            </div>
+            <div class="security-card">
+                <div class="security-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </div>
+                <h3>Open Source</h3>
+                <p>The entire codebase is open for inspection. Verify our security claims yourself or have experts audit the code.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <h2>Privacy by Design</h2>
+            <p>Privacy isn't an afterthought - it's built into RCompare's core</p>
+        </div>
+        <div class="feature-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="feature-card">
+                <h3>What RCompare Does NOT Do</h3>
+                <ul>
+                    <li>No network connections for analytics</li>
+                    <li>No crash reporting to external servers</li>
+                    <li>No usage tracking or behavior analysis</li>
+                    <li>No automatic update checks (you control updates)</li>
+                    <li>No account registration required</li>
+                    <li>No cloud sync of settings or data</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h3>What RCompare DOES Store Locally</h3>
+                <ul>
+                    <li>Hash cache for performance (optional, can be disabled)</li>
+                    <li>User preferences and settings</li>
+                    <li>Recent comparison history (local only)</li>
+                </ul>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">
+                    All local data can be easily deleted by removing the cache directory.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Network Connections</h2>
+            <p>RCompare only makes network connections when you explicitly request them</p>
+        </div>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Connection</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Local comparison</td>
+                    <td><span class="check">None</span></td>
+                    <td>All processing is local</td>
+                </tr>
+                <tr>
+                    <td>S3 comparison</td>
+                    <td>Your S3 endpoint</td>
+                    <td>Only when you configure S3 sources</td>
+                </tr>
+                <tr>
+                    <td>WebDAV comparison</td>
+                    <td>Your WebDAV server</td>
+                    <td>Only when you configure WebDAV sources</td>
+                </tr>
+                <tr>
+                    <td>SFTP comparison</td>
+                    <td>Your SSH server</td>
+                    <td>Only when you configure SFTP sources</td>
+                </tr>
+                <tr>
+                    <td>Update checks</td>
+                    <td><span class="check">None (manual)</span></td>
+                    <td>You check for updates yourself</td>
+                </tr>
+                <tr>
+                    <td>Telemetry</td>
+                    <td><span class="check">None</span></td>
+                    <td>Never - no analytics collected</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <h2>Secure Hashing</h2>
+            <p>Modern cryptographic hashing for reliable file verification</p>
+        </div>
+        <div class="feature-grid" style="grid-template-columns: 1fr 1fr; max-width: 900px; margin: 0 auto;">
+            <div class="feature-card">
+                <h3>BLAKE3</h3>
+                <p>RCompare uses BLAKE3, a modern cryptographic hash function that is:</p>
+                <ul>
+                    <li>Much faster than MD5 and SHA-256</li>
+                    <li>Cryptographically secure</li>
+                    <li>Resistant to length extension attacks</li>
+                    <li>Parallelizable for multi-core performance</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h3>Hash Cache Security</h3>
+                <p>The hash cache is designed with security in mind:</p>
+                <ul>
+                    <li>Stored locally with user-only permissions</li>
+                    <li>Invalidated when file size or mtime changes</li>
+                    <li>Can be completely disabled if desired</li>
+                    <li>Easy to clear at any time</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Reporting Security Issues</h2>
+        </div>
+        <div style="max-width: 700px; margin: 0 auto;">
+            <p>If you discover a security vulnerability in RCompare, please report it responsibly:</p>
+            <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+                <li style="margin-bottom: 0.5rem;"><strong>Do not</strong> create a public GitHub issue for security vulnerabilities</li>
+                <li style="margin-bottom: 0.5rem;">Email the maintainers directly with details of the vulnerability</li>
+                <li style="margin-bottom: 0.5rem;">Allow reasonable time for the issue to be addressed before public disclosure</li>
+            </ol>
+            <p style="margin-top: 1.5rem;">We take security seriously and will respond to valid reports promptly.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container text-center">
+        <h2>Verify It Yourself</h2>
+        <p style="max-width: 600px; margin: 1rem auto 2rem;">
+            RCompare is open source. You can audit the code, build from source, or have security experts review it.
+        </p>
+        <div class="hero-buttons">
+            <a href="https://github.com/aecs4u/rcompare" class="btn btn-primary" target="_blank" rel="noopener">
+                View Source Code
+            </a>
+            <a href="/install#source" class="btn btn-secondary">
+                Build from Source
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

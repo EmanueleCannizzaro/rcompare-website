@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 3rem 0;">
+    <div class="container">
+        <h1>Frequently Asked Questions</h1>
+        <p class="subtitle">Find answers to common questions about RCompare</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is RCompare?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>RCompare is a fast, free, and open-source file and directory comparison utility written in Rust. It's inspired by commercial tools like Beyond Compare but focuses on speed, privacy, and modern architecture. RCompare can compare folders, text files, images, binary files, and archives.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Is RCompare really free?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Yes! RCompare is completely free and open-source under the MIT and Apache-2.0 licenses. You can use it for personal or commercial purposes without any cost. There are no premium features, subscriptions, or hidden fees.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">What platforms does RCompare support?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>RCompare runs on:</p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>Windows</strong> - Windows 10 and 11 (64-bit)</li>
+                            <li><strong>macOS</strong> - macOS 11 (Big Sur) and later, both Intel and Apple Silicon</li>
+                            <li><strong>Linux</strong> - Ubuntu 20.04+, Fedora 35+, Arch Linux, and most modern distributions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">How fast is RCompare compared to other tools?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>RCompare uses BLAKE3 for hashing, which achieves speeds of approximately 3GB/s on modern CPUs - significantly faster than MD5 or SHA-256. Combined with parallel directory traversal and a persistent hash cache, RCompare can compare millions of files efficiently while using minimal memory (~100-200 bytes per file).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Does RCompare collect any data or telemetry?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>No. RCompare operates 100% offline and never collects any data, telemetry, or usage statistics. Your files and comparison results never leave your computer. This is a core principle of the project.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">What file types can RCompare compare?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>RCompare supports:</p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>Directories</strong> - Full recursive comparison</li>
+                            <li><strong>Text files</strong> - Any plain text with syntax highlighting</li>
+                            <li><strong>Images</strong> - PNG, JPG, GIF, BMP, TIFF, WEBP</li>
+                            <li><strong>Binary files</strong> - Hex comparison for any file type</li>
+                            <li><strong>Archives</strong> - ZIP, TAR, TAR.GZ, TGZ, 7Z, RAR (read-only)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Can RCompare compare files on remote servers?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Yes! RCompare supports cloud and remote storage:</p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>S3/S3-Compatible</strong> - AWS S3, MinIO, DigitalOcean Spaces, Wasabi</li>
+                            <li><strong>WebDAV</strong> - Nextcloud, ownCloud, Apache mod_dav</li>
+                            <li><strong>SFTP</strong> - Any SSH server with SFTP support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">How does the hash cache work?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>RCompare maintains a persistent cache of file hashes to avoid re-computing them for unchanged files. The cache stores the BLAKE3 hash along with the file's size and modification timestamp. On subsequent comparisons, if a file hasn't changed, the cached hash is used instead of reading the entire file again. This dramatically speeds up repeated comparisons.</p>
+                        <p style="margin-top: 0.5rem;">Cache locations:</p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Linux: <code>~/.cache/rcompare/</code></li>
+                            <li>Windows: <code>%LOCALAPPDATA%\rcompare\cache\</code></li>
+                            <li>macOS: <code>~/Library/Caches/rcompare/</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">What do the comparison symbols mean?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>In CLI output:</p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><code>==</code> - Files are identical</li>
+                            <li><code>!=</code> - Files are different</li>
+                            <li><code>&lt;&lt;</code> - File exists only on the left side</li>
+                            <li><code>&gt;&gt;</code> - File exists only on the right side</li>
+                            <li><code>??</code> - Same size but not verified (use --verify-hashes)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Can I use RCompare in scripts?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Yes! The CLI supports JSON output for easy parsing:</p>
+                        <div class="code-block" style="margin-top: 0.5rem;">
+                            <code>rcompare_cli scan /left /right --json > results.json</code>
+                        </div>
+                        <p style="margin-top: 0.5rem;">You can also use <code>--no-color</code> to disable ANSI colors for cleaner log output.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">How do I ignore certain files or directories?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Use the <code>-i</code> or <code>--ignore</code> flag with glob patterns:</p>
+                        <div class="code-block" style="margin-top: 0.5rem;">
+                            <code>rcompare_cli scan /project /backup -i "*.o" -i "target/" -i "node_modules/"</code>
+                        </div>
+                        <p style="margin-top: 0.5rem;">RCompare also automatically respects <code>.gitignore</code> files in the directories being compared.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">What text diff algorithms does RCompare use?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>RCompare supports two diff algorithms:</p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>Myers</strong> - The classic algorithm that produces minimal diffs</li>
+                            <li><strong>Patience</strong> - Better at preserving code structure and handling moved blocks</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;">Both support intra-line (character-level) highlighting and 3-way merge for conflict resolution.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">How can I contribute to RCompare?</button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>Contributions are welcome! You can:</p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Report bugs or request features on <a href="https://github.com/aecs4u/rcompare/issues">GitHub Issues</a></li>
+                            <li>Submit pull requests with improvements</li>
+                            <li>Improve documentation</li>
+                            <li>Help with translations</li>
+                            <li>Spread the word about RCompare</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;">Check out the <a href="https://github.com/aecs4u/rcompare">GitHub repository</a> for contribution guidelines.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container text-center">
+        <h2>Still Have Questions?</h2>
+        <p style="max-width: 600px; margin: 1rem auto 2rem;">
+            Can't find what you're looking for? Open an issue on GitHub and we'll help you out.
+        </p>
+        <a href="https://github.com/aecs4u/rcompare/issues" class="btn btn-primary" target="_blank" rel="noopener">
+            Ask on GitHub
+        </a>
+    </div>
+</section>
+{% endblock %}

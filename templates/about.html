@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 3rem 0;">
+    <div class="container">
+        <h1>About RCompare</h1>
+        <p class="subtitle">Fast, free, and open-source file comparison</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="feature-grid" style="grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+            <div>
+                <h2>Why RCompare?</h2>
+                <p>RCompare was born from the need for a fast, reliable, and privacy-respecting file comparison tool. While commercial alternatives exist, they often come with hefty price tags, telemetry, or outdated technology.</p>
+                <p>Built with Rust, RCompare combines the performance of systems programming with the safety guarantees of a modern language. The result is a tool that's blazingly fast, memory efficient, and rock solid.</p>
+                <p>Inspired by the architecture of <a href="https://github.com/qarmin/czkawka" target="_blank" rel="noopener">Czkawka</a> and the functionality of Beyond Compare, RCompare aims to be the go-to open-source solution for file and directory comparison.</p>
+            </div>
+            <div>
+                <div class="feature-card">
+                    <h3>Project Goals</h3>
+                    <ul>
+                        <li>Maximum performance through parallel processing</li>
+                        <li>Complete privacy - no telemetry or data collection</li>
+                        <li>Cross-platform support (Windows, macOS, Linux)</li>
+                        <li>Modern, intuitive user interface</li>
+                        <li>Comprehensive comparison capabilities</li>
+                        <li>Open-source and community-driven</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <h2>Technology Stack</h2>
+            <p>Built with modern, battle-tested technologies</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                    </svg>
+                </div>
+                <h3>Rust</h3>
+                <p>Memory-safe systems programming language providing zero-cost abstractions and fearless concurrency.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <h3>BLAKE3</h3>
+                <p>State-of-the-art cryptographic hash function achieving ~3GB/s on modern CPUs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <h3>Slint</h3>
+                <p>Declarative UI toolkit for native desktop applications with smooth performance.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                    </svg>
+                </div>
+                <h3>jwalk</h3>
+                <p>Parallel directory traversal that saturates I/O bandwidth for maximum speed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <h3>similar</h3>
+                <p>Advanced diff algorithms (Myers, Patience) for accurate text comparison.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                    </svg>
+                </div>
+                <h3>syntect</h3>
+                <p>Syntax highlighting for 100+ programming languages using TextMate grammars.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Project Architecture</h2>
+            <p>Modular design for flexibility and maintainability</p>
+        </div>
+        <div class="code-block">
+            <code>rcompare/
+├── rcompare_common/      <span class="comment"># Shared types, traits, errors</span>
+│   └── VFS trait, FileEntry, DiffNode, Configuration
+├── rcompare_core/        <span class="comment"># Core business logic (UI-agnostic)</span>
+│   ├── scanner/          <span class="comment"># Parallel directory traversal</span>
+│   ├── comparison/       <span class="comment"># File comparison engine</span>
+│   ├── hash_cache/       <span class="comment"># BLAKE3 cache management</span>
+│   ├── text_diff/        <span class="comment"># Text diff with syntax highlighting</span>
+│   ├── binary_diff/      <span class="comment"># Hex comparison</span>
+│   ├── image_diff/       <span class="comment"># Image comparison</span>
+│   └── vfs/              <span class="comment"># Virtual file system abstractions</span>
+│       ├── local.rs      <span class="comment"># Local filesystem</span>
+│       ├── archive.rs    <span class="comment"># ZIP, TAR, 7Z, RAR support</span>
+│       ├── s3.rs         <span class="comment"># AWS S3 / S3-compatible</span>
+│       ├── webdav.rs     <span class="comment"># WebDAV protocol</span>
+│       └── sftp.rs       <span class="comment"># SFTP/SSH support</span>
+├── rcompare_cli/         <span class="comment"># Command-line interface</span>
+└── rcompare_gui/         <span class="comment"># Graphical interface (Slint)</span></code>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <h2>License</h2>
+        </div>
+        <div class="feature-grid" style="grid-template-columns: 1fr 1fr; max-width: 800px; margin: 0 auto;">
+            <div class="feature-card text-center">
+                <h3>MIT License</h3>
+                <p>Simple and permissive. Use RCompare however you want with minimal restrictions.</p>
+            </div>
+            <div class="feature-card text-center">
+                <h3>Apache 2.0</h3>
+                <p>Patent protection and clear contribution terms for enterprise users.</p>
+            </div>
+        </div>
+        <p class="text-center mt-2" style="color: var(--text-light);">
+            RCompare is dual-licensed. Choose whichever license works best for your project.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container text-center">
+        <h2>Get Involved</h2>
+        <p style="max-width: 600px; margin: 1rem auto 2rem;">
+            RCompare is open source and welcomes contributions. Whether it's code, documentation, or feedback - every contribution helps.
+        </p>
+        <div class="hero-buttons">
+            <a href="https://github.com/aecs4u/rcompare" class="btn btn-primary" target="_blank" rel="noopener">
+                <svg class="btn-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                View on GitHub
+            </a>
+            <a href="https://github.com/aecs4u/rcompare/issues" class="btn btn-secondary" target="_blank" rel="noopener">
+                Report Issues
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

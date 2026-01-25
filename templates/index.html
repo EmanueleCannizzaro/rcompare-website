@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>RCompare<br>Fast & Free File Comparison Tool</h1>
+        <p class="subtitle">
+            A high-performance, open-source file and directory comparison utility written in Rust.
+            Compare folders, text files, images, and archives with blazing speed.
+        </p>
+        <div class="hero-buttons">
+            <a href="/download" class="btn btn-primary">
+                <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Download Now
+            </a>
+            <a href="https://github.com/aecs4u/rcompare" class="btn btn-secondary" target="_blank" rel="noopener">
+                <svg class="btn-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                View on GitHub
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Key Features Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Powerful Comparison Tools</h2>
+            <p>RCompare provides comprehensive file and directory comparison capabilities with a focus on speed and accuracy.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                    </svg>
+                </div>
+                <h3>Directory Comparison</h3>
+                <p>Fast parallel directory traversal with intelligent file matching.</p>
+                <ul>
+                    <li>Compare millions of files efficiently</li>
+                    <li>Gitignore pattern support</li>
+                    <li>Symbolic link handling</li>
+                    <li>Copy and sync operations</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                </div>
+                <h3>Text Diff Engine</h3>
+                <p>Advanced line-by-line and character-level difference detection.</p>
+                <ul>
+                    <li>Myers and Patience algorithms</li>
+                    <li>Syntax highlighting</li>
+                    <li>Intra-line diff highlighting</li>
+                    <li>3-way merge support</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <h3>Image Comparison</h3>
+                <p>Visual comparison with multiple analysis modes.</p>
+                <ul>
+                    <li>Exact pixel matching</li>
+                    <li>Threshold-based comparison</li>
+                    <li>Perceptual similarity</li>
+                    <li>Dimension analysis</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                    </svg>
+                </div>
+                <h3>Archive Support</h3>
+                <p>Compare archive contents without manual extraction.</p>
+                <ul>
+                    <li>ZIP, TAR, TAR.GZ, TGZ</li>
+                    <li>7Z and RAR support</li>
+                    <li>Transparent comparison</li>
+                    <li>Nested archive handling</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                    </svg>
+                </div>
+                <h3>Binary/Hex Comparison</h3>
+                <p>Byte-level analysis for any file type.</p>
+                <ul>
+                    <li>Hex viewer with ASCII</li>
+                    <li>Lazy loading for large files</li>
+                    <li>Random access seeking</li>
+                    <li>Difference highlighting</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                    </svg>
+                </div>
+                <h3>Cloud Storage</h3>
+                <p>Compare files across cloud storage providers.</p>
+                <ul>
+                    <li>AWS S3 and S3-compatible</li>
+                    <li>WebDAV (Nextcloud, ownCloud)</li>
+                    <li>SFTP support</li>
+                    <li>Local to remote comparison</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Get started with RCompare in just a few simple steps.</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <h4>Download</h4>
+                <p>Get RCompare for your operating system - Windows, macOS, or Linux.</p>
+            </div>
+            <div class="step">
+                <h4>Select Sources</h4>
+                <p>Choose two directories, files, or archives to compare.</p>
+            </div>
+            <div class="step">
+                <h4>Scan</h4>
+                <p>RCompare quickly scans and analyzes the differences.</p>
+            </div>
+            <div class="step">
+                <h4>Review</h4>
+                <p>View detailed comparison results with color-coded status.</p>
+            </div>
+            <div class="step">
+                <h4>Take Action</h4>
+                <p>Copy, sync, or manage files based on the comparison.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Comparison Table -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>RCompare vs Other Tools</h2>
+            <p>See how RCompare stacks up against commercial alternatives.</p>
+        </div>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>RCompare</th>
+                    <th>Commercial Tools</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Cost</td>
+                    <td><span class="check">Free & Open Source</span></td>
+                    <td>$30-80 license</td>
+                </tr>
+                <tr>
+                    <td>Performance</td>
+                    <td><span class="check">BLAKE3 (~3GB/s)</span></td>
+                    <td>MD5/SHA-256</td>
+                </tr>
+                <tr>
+                    <td>Memory Usage</td>
+                    <td><span class="check">~100-200 bytes/file</span></td>
+                    <td>Higher overhead</td>
+                </tr>
+                <tr>
+                    <td>Privacy</td>
+                    <td><span class="check">100% Offline</span></td>
+                    <td>May include telemetry</td>
+                </tr>
+                <tr>
+                    <td>Cross-Platform</td>
+                    <td><span class="check">Windows, macOS, Linux</span></td>
+                    <td>Varies</td>
+                </tr>
+                <tr>
+                    <td>Archive Comparison</td>
+                    <td><span class="check">ZIP, TAR, 7Z, RAR</span></td>
+                    <td>Limited support</td>
+                </tr>
+                <tr>
+                    <td>Cloud Storage</td>
+                    <td><span class="check">S3, WebDAV, SFTP</span></td>
+                    <td>Varies</td>
+                </tr>
+                <tr>
+                    <td>Source Code</td>
+                    <td><span class="check">MIT/Apache-2.0</span></td>
+                    <td><span class="cross">Proprietary</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section section-alt">
+    <div class="container text-center">
+        <h2>Ready to Compare Smarter?</h2>
+        <p style="max-width: 600px; margin: 1rem auto 2rem;">
+            Download RCompare today and experience fast, accurate file comparison with complete privacy.
+        </p>
+        <div class="hero-buttons">
+            <a href="/download" class="btn btn-primary">Download RCompare</a>
+            <a href="/features" class="btn btn-secondary">Explore Features</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
